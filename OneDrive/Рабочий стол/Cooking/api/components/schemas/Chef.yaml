@@ -1,0 +1,11 @@
+type: object
+properties:
+  id:
+    type: string
+  fullName:
+    type: string
+  photoUrl:
+    type: string
+required:
+  - id
+  - fullName

@@ -1,0 +1,19 @@
+type: object
+properties:
+  id:
+    type: string
+  name:
+    type: string
+  unit:
+    type: string
+  price:
+    type: number
+    format: float
+  availableQuantity:
+    type: integer
+required:
+  - id
+  - name
+  - unit
+  - price
+  - availableQuantity

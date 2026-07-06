@@ -1,0 +1,85 @@
+{
+  "id": "slots-list-screen",
+  "name": "Список слотов",
+  "title": "Экран «Список слотов»",
+  "description": "Показать клиенту доступные кулинарные классы и дать быстро перейти к бронированию.",
+  "summary": "Экран отображает карточки слотов с датой, временем, шефом, оставшимися местами и кнопкой записи.",
+  "export": {
+    "screenType": "list",
+    "api": "GET /slots",
+    "responseShape": {
+      "id": "string",
+      "startsAt": "ISO 8601 datetime",
+      "title": "string",
+      "chefName": "string",
+      "remainingSeats": "number",
+      "status": "available | cancelled | full",
+      "description": "string",
+      "programDescription": "string",
+      "rentalOptions": [
+        {
+          "id": "string",
+          "name": "string",
+          "unit": "string",
+          "price": "number",
+          "availableQuantity": "number"
+        }
+      ]
+    }
+  },
+  "images": [
+    {
+      "id": "hero",
+      "src": "./images/slots-list-hero.png",
+      "alt": "Карточки слотов с фильтром по датам"
+    },
+    {
+      "id": "emptyState",
+      "src": "./images/slots-list-empty.png",
+      "alt": "Пустой список слотов"
+    }
+  ],
+  "rating": {
+    "importance": 5,
+    "qualityGoal": "Экран должен быть понятным и позволять выбрать слот за несколько секунд.",
+    "usability": "Высокая"
+  },
+  "actions": [
+    {
+      "type": "filter",
+      "label": "Фильтр по датам",
+      "description": "Открывает выбор диапазона дат для поиска слотов."
+    },
+    {
+      "type": "select",
+      "label": "Выбрать слот",
+      "description": "Переходит к деталям выбранного класса."
+    },
+    {
+      "type": "cta",
+      "label": "Записаться",
+      "description": "Открывает форму бронирования выбранного слота."
+    }
+  ],
+  "expectations": [
+    "Список загружается за 2 секунды",
+    "Пустое состояние показывает понятный текст",
+    "Недоступный или отменённый слот отображается как неактивный"
+  ],
+  "results": [
+    "Клиент видит ближайшие доступные классы",
+    "Клиент может фильтровать список по дате",
+    "Клиент может перейти к бронированию выбранного слота"
+  ],
+  "states": [
+    "loading",
+    "ready",
+    "empty",
+    "error",
+    "filtered"
+  ],
+  "notes": [
+    "Карточки сортируются по времени начала",
+    "На карточке обязательно отображается имя шефа и оставшиеся места"
+  ]
+}

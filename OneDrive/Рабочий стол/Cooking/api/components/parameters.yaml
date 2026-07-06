@@ -1,0 +1,29 @@
+parameters:
+  dateFrom:
+    name: dateFrom
+    in: query
+    schema:
+      type: string
+      format: date
+    description: Дата начала диапазона фильтра для списка слотов.
+  dateTo:
+    name: dateTo
+    in: query
+    schema:
+      type: string
+      format: date
+    description: Дата конца диапазона фильтра для списка слотов.
+  slotId:
+    name: slotId
+    in: path
+    required: true
+    schema:
+      type: string
+    description: Идентификатор слота.
+  bookingId:
+    name: bookingId
+    in: path
+    required: true
+    schema:
+      type: string
+    description: Идентификатор брони.

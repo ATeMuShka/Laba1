@@ -1,0 +1,76 @@
+{
+  "id": "my-bookings-screen",
+  "name": "Мои брони",
+  "title": "Экран «Мои брони»",
+  "description": "Список активных и завершённых броней пользователя с действиями отмены и оценки.",
+  "summary": "Экран отображает текущие и прошлые брони, их статусы и доступные действия.",
+  "export": {
+    "api": "GET /bookings",
+    "responseShape": {
+      "id": "string",
+      "slotId": "string",
+      "slotTitle": "string",
+      "startsAt": "ISO 8601 datetime",
+      "status": "active | cancelled_by_user | cancelled_by_studio | completed | no_show",
+      "cancellationReason": "string | null",
+      "chefName": "string",
+      "rating": {
+        "score": "number | null",
+        "comment": "string | null"
+      }
+    }
+  },
+  "images": [
+    {
+      "id": "bookings",
+      "src": "./images/my-bookings-list.png",
+      "alt": "Список броней с разными статусами"
+    },
+    {
+      "id": "rating",
+      "src": "./images/booking-rating.png",
+      "alt": "Экран оценки шефа после класса"
+    }
+  ],
+  "rating": {
+    "importance": 4,
+    "goal": "Показывать состояние брони и предлагать правильные действия для каждого статуса."
+  },
+  "actions": [
+    {
+      "type": "cancel",
+      "label": "Отмена брони",
+      "description": "Пользователь отменяет активную бронь."
+    },
+    {
+      "type": "rate",
+      "label": "Оценить шефа",
+      "description": "Оставить оценку после завершённого класса."
+    },
+    {
+      "type": "view",
+      "label": "Просмотр детали",
+      "description": "Открыть подробности выбранной брони."
+    }
+  ],
+  "expectations": [
+    "Активные брони показываются первыми",
+    "Для завершённых броней доступна оценка",
+    "Отменённые брони не допускают повторных действий"
+  ],
+  "results": [
+    "Пользователь видит актуальный статус каждой брони",
+    "Пользователь может отменить активную бронь",
+    "Пользователь может оставить оценку по завершённому классу"
+  ],
+  "states": [
+    "loading",
+    "ready",
+    "empty",
+    "error"
+  ],
+  "notes": [
+    "Статус отмены должен быть явным и понятным",
+    "При отмене бронь переводится в состояние cancelled_by_user"
+  ]
+}

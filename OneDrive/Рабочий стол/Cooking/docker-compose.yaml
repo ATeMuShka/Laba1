@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cooking-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cooking_app}
+      POSTGRES_USER: ${POSTGRES_USER:-cooking}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cooking}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/postgresql:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cooking} -d ${POSTGRES_DB:-cooking_app}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: .
+    container_name: cooking-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PORT: ${PORT:-3000}
+      DATABASE_URL: ${DATABASE_URL:-postgresql://cooking:cooking@postgres:5432/cooking_app}
+      POSTGRES_USER: ${POSTGRES_USER:-cooking}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cooking}
+      POSTGRES_DB: ${POSTGRES_DB:-cooking_app}
+      JWT_SECRET: ${JWT_SECRET:-change_this_secret}
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - ./:/usr/src/app:cached
+    command: ["npm", "start"]
+
+volumes:
+  postgres_data:

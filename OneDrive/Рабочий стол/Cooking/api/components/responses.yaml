@@ -1,0 +1,34 @@
+responses:
+  NotFound:
+    description: Ресурс не найден.
+    content:
+      application/json:
+        schema:
+          $ref: './schemas/ErrorResponse.yaml'
+        examples:
+          notFound:
+            value:
+              code: not_found
+              message: Ресурс не найден.
+  Conflict:
+    description: Конфликт состояния или доступности.
+    content:
+      application/json:
+        schema:
+          $ref: './schemas/ErrorResponse.yaml'
+        examples:
+          conflict:
+            value:
+              code: conflict
+              message: Место занято или бронь уже существует.
+  Gone:
+    description: Ресурс больше недоступен.
+    content:
+      application/json:
+        schema:
+          $ref: './schemas/ErrorResponse.yaml'
+        examples:
+          gone:
+            value:
+              code: gone
+              message: Слот больше недоступен.

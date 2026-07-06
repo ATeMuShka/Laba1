@@ -1,0 +1,25 @@
+type: object
+properties:
+  id:
+    type: string
+  startsAt:
+    type: string
+    format: date-time
+  title:
+    type: string
+  chefName:
+    type: string
+  remainingSeats:
+    type: integer
+  status:
+    type: string
+  capacity:
+    type: integer
+required:
+  - id
+  - startsAt
+  - title
+  - chefName
+  - remainingSeats
+  - status
+  - capacity

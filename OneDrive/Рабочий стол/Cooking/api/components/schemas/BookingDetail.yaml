@@ -1,0 +1,35 @@
+type: object
+properties:
+  id:
+    type: string
+  slotId:
+    type: string
+  slot:
+    $ref: './SlotSummary.yaml'
+  status:
+    type: string
+  createdAt:
+    type: string
+    format: date-time
+  cancelledAt:
+    type: string
+    format: date-time
+    nullable: true
+  cancellation:
+    $ref: './CancellationInfo.yaml'
+  rentalItems:
+    type: array
+    items:
+      $ref: './BookingRentalItem.yaml'
+  allergies:
+    type: array
+    items:
+      type: string
+required:
+  - id
+  - slotId
+  - slot
+  - status
+  - createdAt
+  - rentalItems
+  - allergies

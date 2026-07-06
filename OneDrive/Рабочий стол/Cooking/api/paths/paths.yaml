@@ -1,0 +1,94 @@
+paths:
+  /slots:
+    get:
+      operationId: listSlots
+      tags:
+        - Slots
+      summary: Получить список доступных слотов
+      description: Возвращает слоты на ближайшие дни с информацией о программе, шефе и доступных опциях.
+      parameters:
+        - $ref: '../components/parameters/dateFrom.yaml'
+        - $ref: '../components/parameters/dateTo.yaml'
+      responses:
+        '200':
+          description: Список слотов
+          content:
+            application/json:
+              schema:
+                $ref: '../components/schemas/SlotListResponse.yaml'
+  /slots/{slotId}:
+    get:
+      operationId: getSlot
+      tags:
+        - Slots
+      summary: Получить детали слота
+      description: Возвращает подробную информацию о слоте, программе, шефе, доступных опциях аренды и статусе.
+      parameters:
+        - $ref: '../components/parameters/slotId.yaml'
+      responses:
+        '200':
+          description: Детали слота
+          content:
+            application/json:
+              schema:
+                $ref: '../components/schemas/SlotResponse.yaml'
+        '404':
+          $ref: '../components/responses/NotFound.yaml'
+  /bookings:
+    get:
+      operationId: listBookings
+      tags:
+        - Bookings
+      summary: Получить список броней пользователя
+      description: Возвращает активные и завершенные брони текущего пользователя.
+      responses:
+        '200':
+          description: Список броней
+          content:
+            application/json:
+              schema:
+                $ref: '../components/schemas/BookingListResponse.yaml'
+    post:
+      operationId: createBooking
+      tags:
+        - Bookings
+      summary: Создать бронь
+      description: Создает новую бронь на класс с опциональными арендами и аллергиями.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '../components/schemas/CreateBookingRequest.yaml'
+      responses:
+        '201':
+          description: Бронь успешно создана
+          headers:
+            Location:
+              description: URL созданной брони
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '../components/schemas/BookingResponse.yaml'
+        '409':
+          $ref: '../components/responses/Conflict.yaml'
+        '410':
+          $ref: '../components/responses/Gone.yaml'
+  /bookings/{bookingId}:
+    delete:
+      operationId: cancelBooking
+      tags:
+        - Bookings
+      summary: Отменить бронь
+      description: Отменяет активную бронь клиента и возвращает обновленное состояние брони.
+      parameters:
+        - $ref: '../components/parameters/bookingId.yaml'
+      responses:
+        '204':
+          description: Бронь успешно отменена
+        '404':
+          $ref: '../components/responses/NotFound.yaml'
+        '409':
+          $ref: '../components/responses/Conflict.yaml'

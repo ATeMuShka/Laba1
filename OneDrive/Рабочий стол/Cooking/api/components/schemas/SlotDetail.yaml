@@ -1,0 +1,45 @@
+type: object
+properties:
+  id:
+    type: string
+  startsAt:
+    type: string
+    format: date-time
+  endsAt:
+    type: string
+    format: date-time
+  title:
+    type: string
+  description:
+    type: string
+  chef:
+    $ref: './Chef.yaml'
+  capacity:
+    type: integer
+  remainingSeats:
+    type: integer
+  status:
+    type: string
+  cancellationReason:
+    type: string
+    nullable: true
+  program:
+    $ref: './Program.yaml'
+  rentalOptions:
+    type: array
+    items:
+      $ref: './RentalOption.yaml'
+  restrictions:
+    type: array
+    items:
+      type: string
+required:
+  - id
+  - startsAt
+  - title
+  - chef
+  - capacity
+  - remainingSeats
+  - status
+  - program
+  - rentalOptions

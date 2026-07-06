@@ -1,0 +1,248 @@
+schemas:
+  SlotListResponse:
+    type: object
+    properties:
+      slots:
+        type: array
+        items:
+          $ref: './schemas/SlotSummary.yaml'
+    required:
+      - slots
+  SlotResponse:
+    type: object
+    properties:
+      slot:
+        $ref: './schemas/SlotDetail.yaml'
+    required:
+      - slot
+  BookingListResponse:
+    type: object
+    properties:
+      bookings:
+        type: array
+        items:
+          $ref: './schemas/BookingSummary.yaml'
+    required:
+      - bookings
+  BookingResponse:
+    type: object
+    properties:
+      booking:
+        $ref: './schemas/BookingDetail.yaml'
+    required:
+      - booking
+  CreateBookingRequest:
+    type: object
+    properties:
+      slotId:
+        type: string
+        description: Идентификатор слота для бронирования
+      rentalItems:
+        type: array
+        description: Список выбранных опций аренды
+        items:
+          $ref: './schemas/BookingRentalItem.yaml'
+      allergies:
+        type: array
+        description: Список текстовых описаний аллергий
+        items:
+          type: string
+    required:
+      - slotId
+  SlotSummary:
+    type: object
+    properties:
+      id:
+        type: string
+      startsAt:
+        type: string
+        format: date-time
+      title:
+        type: string
+      chefName:
+        type: string
+      remainingSeats:
+        type: integer
+      status:
+        type: string
+      capacity:
+        type: integer
+    required:
+      - id
+      - startsAt
+      - title
+      - chefName
+      - remainingSeats
+      - status
+      - capacity
+  SlotDetail:
+    type: object
+    properties:
+      id:
+        type: string
+      startsAt:
+        type: string
+        format: date-time
+      endsAt:
+        type: string
+        format: date-time
+      title:
+        type: string
+      description:
+        type: string
+      chef:
+        $ref: './schemas/Chef.yaml'
+      capacity:
+        type: integer
+      remainingSeats:
+        type: integer
+      status:
+        type: string
+      cancellationReason:
+        type: string
+        nullable: true
+      program:
+        $ref: './schemas/Program.yaml'
+      rentalOptions:
+        type: array
+        items:
+          $ref: './schemas/RentalOption.yaml'
+      restrictions:
+        type: array
+        items:
+          type: string
+    required:
+      - id
+      - startsAt
+      - title
+      - chef
+      - capacity
+      - remainingSeats
+      - status
+      - program
+      - rentalOptions
+  Chef:
+    type: object
+    properties:
+      id:
+        type: string
+      fullName:
+        type: string
+      photoUrl:
+        type: string
+    required:
+      - id
+      - fullName
+  Program:
+    type: object
+    properties:
+      id:
+        type: string
+      title:
+        type: string
+      description:
+        type: string
+    required:
+      - id
+      - title
+  RentalOption:
+    type: object
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      unit:
+        type: string
+      price:
+        type: number
+        format: float
+      availableQuantity:
+        type: integer
+    required:
+      - id
+      - name
+      - unit
+      - price
+      - availableQuantity
+  BookingSummary:
+    type: object
+    properties:
+      id:
+        type: string
+      slotId:
+        type: string
+      slotStartsAt:
+        type: string
+        format: date-time
+      title:
+        type: string
+      status:
+        type: string
+      createdAt:
+        type: string
+        format: date-time
+    required:
+      - id
+      - slotId
+      - slotStartsAt
+      - title
+      - status
+      - createdAt
+  BookingDetail:
+    type: object
+    properties:
+      id:
+        type: string
+      slotId:
+        type: string
+      slot:
+        $ref: './schemas/SlotSummary.yaml'
+      status:
+        type: string
+      createdAt:
+        type: string
+        format: date-time
+      cancelledAt:
+        type: string
+        format: date-time
+        nullable: true
+      cancellation:
+        $ref: './schemas/CancellationInfo.yaml'
+      rentalItems:
+        type: array
+        items:
+          $ref: './schemas/BookingRentalItem.yaml'
+      allergies:
+        type: array
+        items:
+          type: string
+    required:
+      - id
+      - slotId
+      - slot
+      - status
+      - createdAt
+      - rentalItems
+      - allergies
+  BookingRentalItem:
+    type: object
+    properties:
+      rentalOptionId:
+        type: string
+      quantity:
+        type: integer
+        minimum: 1
+    required:
+      - rentalOptionId
+      - quantity
+  CancellationInfo:
+    type: object
+    properties:
+      reasonCode:
+        type: string
+      reasonText:
+        type: string
+    required:
+      - reasonCode
+      - reasonText

@@ -1,0 +1,37 @@
+openapi: 3.0.3
+info:
+  title: Cooking Studio API
+  version: "1.0.0"
+  description: |
+    OpenAPI контракт между мобильным/веб приложением и black-box бэкендом для системы бронирования кулинарных классов.
+    Контракт описывает ресурсы слотов и броней, сценарии создания и отмены брони, а также бизнес-ошибки.
+  contact:
+    name: Cooking Studio Product
+servers:
+  - url: https://api.cookingstudio.example.com
+    description: Production API endpoint
+tags:
+  - name: Slots
+    description: Операции для просмотра доступных классов и их деталей
+  - name: Bookings
+    description: Операции для создания, просмотра и отмены броней
+paths:
+  $ref: './paths/paths.yaml'
+components:
+  schemas:
+    $ref: './components/schemas.yaml'
+  responses:
+    $ref: './components/responses.yaml'
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+security:
+  - BearerAuth: []
+x-contract:
+  style: redocly-multi-file
+  description: |
+    Multi-file OpenAPI спецификация для клиентского приложения и черного ящика бэкенда.
+    Бэкенд обязан гарантировать бизнес-правила: проверку вместимости, защиту от двойной брони,
+    запрет повторной записи на отмененные студией слоты и корректное состояние статусов.

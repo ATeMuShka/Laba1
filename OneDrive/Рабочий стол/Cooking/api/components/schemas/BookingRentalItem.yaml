@@ -1,0 +1,10 @@
+type: object
+properties:
+  rentalOptionId:
+    type: string
+  quantity:
+    type: integer
+    minimum: 1
+required:
+  - rentalOptionId
+  - quantity

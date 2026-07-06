@@ -1,0 +1,9 @@
+type: object
+properties:
+  reasonCode:
+    type: string
+  reasonText:
+    type: string
+required:
+  - reasonCode
+  - reasonText
